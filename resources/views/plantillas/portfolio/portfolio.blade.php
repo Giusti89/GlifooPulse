@@ -132,7 +132,7 @@
         <!-- Proyectos -->
         <section id="proyectos" class="projects-section">
             <div class="container">
-                <h2 class="text-center mb-4">Proyectos Realizados</h2>
+                <h2 class="text-center mb-4">Mis Trabajos</h2>
 
                 @if ($portfolios->count() > 0)
                     <div class="projects-grid">
