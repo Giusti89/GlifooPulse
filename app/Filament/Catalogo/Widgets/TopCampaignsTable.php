@@ -51,7 +51,13 @@ class TopCampaignsTable extends BaseWidget
                     ->label('Campaña')
                     ->searchable()
                     ->weight('bold')
-                    ->wrap(),
+                    ->wrap()
+                    ->formatStateUsing(function (string $state): string {
+                        if (is_numeric($state) && strlen($state) > 10) {
+                            return "Campaña de Facebook Ads (ID: " . substr($state, 0, 10) . "...)";
+                        }
+                        return ucwords(str_replace(['-', '_'], ' ', $state));
+                    }),
 
                 Tables\Columns\TextColumn::make('total_visits')
                     ->label('Visitas')
