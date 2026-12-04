@@ -92,7 +92,7 @@
             <div class="plans-container" id="plans-container">
                 @foreach ($paquetes as $index => $paquete)
                     <div class="cajaplanes plan-item" data-id="{{ $paquete->id }}"
-                        data-id-encrypted="{{ Crypt::encrypt($paquete->id) }}"
+                        data-id-encrypted="{{ \App\Support\IdCifrado::cifrar($paquete->id) }}"
                         data-descripcion='@json($paquete->descripcion)' data-index="{{ $index }}"
                         data-marco="{{ $paquete->marco }}">
                         <div class="planes" style=" border: 3px solid {{ $paquete->marco }};">

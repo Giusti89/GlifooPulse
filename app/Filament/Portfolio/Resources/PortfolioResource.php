@@ -164,7 +164,7 @@ class PortfolioResource extends Resource
                     ->label('Agregar Imagen')->icon('heroicon-m-plus-circle')
                     ->color('info')
                     ->url(
-                        fn(Portfolio $record): string => route('filament.portfolio.resources.portfolioitems.create', ['portfolio' => Crypt::encrypt($record->id)])
+                        fn(Portfolio $record): string => route('filament.portfolio.resources.portfolioitems.create', ['portfolio' => \App\Support\IdCifrado::cifrar($record->id)])
                     ),
 
                 Tables\Actions\DeleteAction::make(),
