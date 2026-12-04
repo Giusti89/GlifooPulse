@@ -31,7 +31,7 @@
                 <h3 style="color:{{ $contenido->ctexto }}">Redes Sociales.</h3>
                 <div class="social-icons">
                     @foreach ($redesSociales as $item)
-                        @php $encryptedId = \App\Support\IdCifrado::cifrar($item->id); @endphp
+                        @php $encryptedId = Crypt::encrypt($item->id); @endphp
                         <a href="{{ route('redireccion', $encryptedId) }}" target="_blank" rel="noopener">
                             <img src="{{ asset('/storage/' . $item->image_url) }}" alt="{{ $item->nombre }}">
                         </a>
@@ -47,7 +47,7 @@
                 <div class="otro">
                     @foreach ($otrasRedes as $item)
                         @php
-                            $encryptedId = \App\Support\IdCifrado::cifrar($item->id);
+                            $encryptedId = Crypt::encrypt($item->id);
                             $colorTexto = $contenido->ctexto ?? '#000';
                         @endphp
                         <a href="{{ route('redireccion', $encryptedId) }}" target="_blank" rel="noopener"

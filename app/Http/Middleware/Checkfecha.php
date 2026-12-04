@@ -71,7 +71,7 @@ class Checkfecha
         }
 
         $userId = Auth::id();
-        $encryptedId = \App\Support\IdCifrado::cifrar($userId);
+        $encryptedId = Crypt::encrypt($userId);
 
         $suscripcion = Suscripcion::where('user_id', $userId)->first();
         $suscripcion->update(['estado' => '0']);

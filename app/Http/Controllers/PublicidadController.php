@@ -21,7 +21,7 @@ use Illuminate\Support\Str;
 use App\Services\SocialClickService;
 use Illuminate\Support\Facades\Storage;
 use App\Services\VisitService;
-use App\Support\IdCifrado;
+
 
 class PublicidadController extends Controller
 {

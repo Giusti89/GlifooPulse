@@ -51,7 +51,7 @@
                 <div class="redes-sociales-container">
                     @foreach ($redes as $red)
                         @php
-                            $encryptedId = \App\Support\IdCifrado::cifrar($red->id);
+                            $encryptedId = Crypt::encrypt($red->id);
                         @endphp
 
                         <a href="{{ route('redireccion', $encryptedId) }}" class="red-social-link" target="_blank">

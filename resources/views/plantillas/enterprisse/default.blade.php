@@ -53,7 +53,7 @@
                         <div class="sociales">
                             @foreach ($redes->where(fn($red) => optional($red->tipoRed)->nombre === 'Red Social' || $red->tipoRed === null) as $item)
                                 @php
-                                    $encryptedId = \App\Support\IdCifrado::cifrar($item->id);
+                                    $encryptedId = Crypt::encrypt($item->id);
                                 @endphp
                                 <div class="redes">
                                     <a href="{{ route('redireccion', $encryptedId) }}" target="_blank"
@@ -80,7 +80,7 @@
                         @if ($otrasRedes->isNotEmpty())
                             @foreach ($otrasRedes as $item)
                                 @php
-                                    $encryptedId = \App\Support\IdCifrado::cifrar($item->id);
+                                    $encryptedId = Crypt::encrypt($item->id);
                                     $colorTexto = $contenido->ctexto ?? '#000000';
                                 @endphp
                                 <div class="redes">

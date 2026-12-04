@@ -29,7 +29,7 @@
 
                     <div class="tarjeta__footer">
                         @php
-                            $encryptedId = \App\Support\IdCifrado::cifrar($item->id);
+                            $encryptedId = Crypt::encrypt($item->id);
                         @endphp
 
                         <x-layouts.btnenviodat class="modificar" rutaEnvio="registro" dato="{{ $encryptedId }}"

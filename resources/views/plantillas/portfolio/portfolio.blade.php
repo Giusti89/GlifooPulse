@@ -138,7 +138,7 @@
                     <div class="projects-grid">
                         @foreach ($portfolios as $portfolio)
                             @php
-                                $encryptedId = \App\Support\IdCifrado::cifrar($portfolio->id);
+                                $encryptedId = Crypt::encrypt($portfolio->id);
                                 $enlace = route('verportfolio', $encryptedId);
                             @endphp
 
@@ -197,7 +197,7 @@
                             <div class="social-links">
                                 @foreach ($redes as $red)
                                     @php
-                                        $encryptedId = \App\Support\IdCifrado::cifrar($red->id);
+                                        $encryptedId = Crypt::encrypt($red->id);
                                     @endphp
 
                                     <a href="{{ route('redireccion', $encryptedId) }}" class="social-link"
@@ -314,7 +314,7 @@
                                 <div class="social-icons">
                                     @foreach ($redes as $red)
                                         @php
-                                            $encryptedId = \App\Support\IdCifrado::cifrar($red->id);
+                                            $encryptedId = Crypt::encrypt($red->id);
                                         @endphp
                                         <a href="{{ route('redireccion', $encryptedId) }}" target="_blank"
                                             class="social-icon-link" title="{{ $red->nombre }}">
