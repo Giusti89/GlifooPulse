@@ -17,6 +17,7 @@ use Illuminate\Support\Str;
 use Filament\Tables\Actions\ActionGroup;
 use Illuminate\Support\Facades\Crypt;
 use Filament\Tables\Filters\SelectFilter;
+use App\Support\IdCifrado;
 
 class PortfolioitemsResource extends Resource
 {
@@ -56,7 +57,7 @@ class PortfolioitemsResource extends Resource
                     )
                     ->default(function () {
                         $encrypted = request()->get('portfolio');
-                        return $encrypted ? Crypt::decrypt($encrypted) : null;
+                        return $encrypted ? IdCifrado::descifrar($encrypted) : null;
                     })->required(),
 
                 Forms\Components\TextInput::make('titulo')

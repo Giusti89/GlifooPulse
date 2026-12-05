@@ -10,6 +10,7 @@ use App\Models\Portfolioitem;
 use App\Models\Seo;
 use App\Models\Spot;
 use App\Models\SuportColor;
+use App\Support\IdCifrado;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Storage;
@@ -21,7 +22,7 @@ class PortfolioController extends Controller
     public function show($id)
     {
         try {
-            $decryptedId = Crypt::decrypt($id);
+            $decryptedId = IdCifrado::descifrar($id);
             $portfolio = Portfolio::where('id', $decryptedId)->firstOrFail();
             $publicidad = Spot::find($portfolio->spot_id);
             $color = SuportColor::where('spot_id', $publicidad->id)->first();

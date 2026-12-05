@@ -21,7 +21,7 @@ use Illuminate\Support\Str;
 use App\Services\SocialClickService;
 use Illuminate\Support\Facades\Storage;
 use App\Services\VisitService;
-
+use App\Support\IdCifrado;
 
 class PublicidadController extends Controller
 {
@@ -196,7 +196,7 @@ class PublicidadController extends Controller
     public function redirecion(string $encryptedId, SocialClickService $clickService)
     {
         try {
-            $id = Crypt::decrypt($encryptedId);
+            $id = IdCifrado::descifrar($encryptedId);
             $social = Social::findOrFail($id);
 
             $clickService->registerClick($social);

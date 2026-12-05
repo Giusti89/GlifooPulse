@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\Renovacion;
+use App\Support\IdCifrado;
 use Illuminate\Support\Facades\Redirect;
 
 class RenovacionController extends Controller
@@ -18,7 +19,7 @@ class RenovacionController extends Controller
     public function create($renovacion)
     {
         try {
-            $id = Crypt::decrypt($renovacion);
+            $id = IdCifrado::descifrar($renovacion);
             $user = User::with('suscripcion.paquete')->findOrFail($id);
 
             $tieneRenovacionPendiente = Renewal::whereHas('suscripcion', function ($q) use ($user) {
@@ -49,7 +50,7 @@ class RenovacionController extends Controller
         ]);
 
         try {
-            $userId = Crypt::decrypt($renovacion);
+            $userId = IdCifrado::descifrar($renovacion);
             $user = User::with('suscripcion')->findOrFail($userId);
 
             $renovacion = Renewal::create([

@@ -13,6 +13,7 @@ use App\Models\Suscripcion;
 use App\Models\User;
 use App\Models\Sell;
 use App\Models\SuportColor;
+use App\Support\IdCifrado;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Component;
 use Filament\Forms\Components\TextInput;
@@ -40,7 +41,7 @@ class Register extends BaseRegister
 
         if ($paqueteEncriptado) {
             try {
-                $paqueteId = Crypt::decrypt($paqueteEncriptado);
+                $paqueteId = IdCifrado::descifrar($paqueteEncriptado);
                 $this->paquete_id = $paqueteId;
 
                 if (Paquete::find($paqueteId)) {
@@ -240,7 +241,7 @@ class Register extends BaseRegister
             ]);
         }
 
-        $color=SuportColor::create([
+        $color = SuportColor::create([
             'spot_id' => $spot->id,
             'background' => "#b4b6b9",
             'text' => "#000000",
