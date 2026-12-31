@@ -255,8 +255,10 @@ class CategoriaResource extends Resource
                     ->label('Categoria'),
 
                 tables\Columns\TextColumn::make('descripcion')
-                    ->label('Descripcion')
-                    ->html(),
+                    ->label('Descripción')
+                    ->html()
+                    ->wrap()
+                    ->limit(120, '…'),
 
                 tables\Columns\TextColumn::make('orden')
                     ->sortable()

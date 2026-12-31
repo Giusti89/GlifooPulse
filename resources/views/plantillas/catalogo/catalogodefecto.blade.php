@@ -124,6 +124,11 @@
             @foreach ($categoriapro as $categoria)
                 <section id="{{ $categoria->slug }}" class="categoria-productos">
                     <h3 class="categoria-titulo">{{ strtoupper($categoria->nombre) }}</h3>
+                    <div class="categoria-descripcion">
+                        @if ($categoria->descripcion)
+                            {!! str(Str::limit($categoria->descripcion, 1200))->sanitizeHtml() !!}
+                        @endif
+                    </div>
 
                     @if ($categoria->productos->isNotEmpty())
                         <div class="productos-grid">

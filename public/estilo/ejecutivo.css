@@ -402,6 +402,13 @@
     margin-bottom: 0.25rem;
 }
 
+.categoria-descripcion a {
+    color: var(--brand-secondary);
+}
+
+.categoria-descripcion a:hover {
+    color: var(--brand-text);
+}
 
 
 .servicio-descripcion {
